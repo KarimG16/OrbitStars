@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrbitStars - Real-Time Satellite Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h1>OrbitStars</h1>
+            <p>Loading satellite data...</p>
+            <p id="status-text">Getting your location...</p>
+        </div>
+    </div>
+
+    <div id="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>OrbitStars</h1>
+            <div class="location-info">
+                <span id="location-text">Getting location...</span>
+                <button id="view-toggle-btn" class="btn">First Person View</button>
+                <button id="refresh-btn" class="btn">Refresh</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- 3D Canvas -->
+            <div id="canvas-container">
+                <canvas id="satellite-canvas"></canvas>
+                <div id="controls-info">
+                    <p>🖱️ Click and drag to rotate | Scroll to zoom</p>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h2>Satellite Index</h2>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="legend-color starlink"></span>
+                            <span>Starlink</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color iss"></span>
+                            <span>ISS</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color gps"></span>
+                            <span>GPS</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color other"></span>
+                            <span>Other</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Visible Satellites</h3>
+                    <div id="satellite-list" class="satellite-list">
+                        <!-- Satellites will be listed here -->
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Settings</h3>
+                    <label>
+                        <input type="checkbox" id="show-stars" checked>
+                        Show Stars
+                    </label>
+                    <label>
+                        <input type="checkbox" id="show-horizon" checked>
+                        Show Earth & Compass
+                    </label>
+                    <label>
+                        <input type="range" id="star-density" min="100" max="5000" value="2000">
+                        Star Density: <span id="star-density-value">2000</span>
+                    </label>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Satellite Preview Tooltip -->
+        <div id="satellite-tooltip" class="tooltip">
+            <h3 id="tooltip-name"></h3>
+            <p id="tooltip-info"></p>
+            <p id="tooltip-altitude"></p>
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/satellite.js@4/dist/satellite.min.js"></script>
+    <script src="orbit-controls.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
